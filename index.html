@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Kenya Plantation and Agricultural Workers Union — protecting 200,000 tea, coffee, flower and plantation workers across Kenya since 1963."/>
+<title>KPAWU — Kenya Plantation & Agricultural Workers Union</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --green:#1F5C32;
+  --green-mid:#286B3D;
+  --green-light:#337A4A;
+  --green-pale:#EBF2ED;
+  --terra:#B5471C;
+  --terra-light:#CC5A2A;
+  --gold:#A87C2A;
+  --cream:#F6F2E8;
+  --warm:#EDE7D6;
+  --white:#FDFBF6;
+  --ink:#1A1A14;
+  --text:#2C2C1E;
+  --text-mid:#5A5A48;
+  --text-light:#8A8A72;
+  --border:#D4CCBA;
+  --font-serif:'Lora',serif;
+  --font-sans:'Inter',sans-serif;
+  --radius:6px;
+  --shadow:0 1px 6px rgba(26,26,20,.07),0 4px 20px rgba(26,26,20,.05);
+  --shadow-md:0 4px 16px rgba(26,26,20,.1),0 12px 40px rgba(26,26,20,.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:var(--text);background:var(--white);line-height:1.65;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(31,92,50,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(168,124,42,.2)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:66px}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-icon{width:36px;height:36px;background:var(--terra);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:20px;height:20px;fill:#fff}
+.logo-words strong{display:block;font-family:var(--font-serif);font-size:15px;font-weight:700;color:#fff;line-height:1}
+.logo-words span{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{text-decoration:none;font-size:12px;font-weight:500;color:rgba(255,255,255,.65);padding:6px 12px;border-radius:4px;transition:color .2s,background .2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-cta{background:var(--terra)!important;color:#fff!important;border-radius:20px!important;padding:7px 18px!important;font-weight:600!important}
+.nav-cta:hover{background:var(--terra-light)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:22px;height:2px;background:#fff;border-radius:1px}
+.mob-nav{display:none;position:fixed;top:66px;left:0;right:0;bottom:0;background:rgba(31,92,50,.98);z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.mob-nav.open{display:flex}
+.mob-nav a{text-decoration:none;font-family:var(--font-serif);font-size:26px;font-weight:700;color:#fff;transition:color .2s}
+.mob-nav a:hover{color:rgba(255,255,255,.6)}
+
+/* ── PAGES ── */
+.page{display:none;padding-top:66px}
+.page.active{display:block}
+
+/* ── HERO ── */
+.hero{
+  min-height:92vh;
+  background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=85') center/cover no-repeat;
+  position:relative;
+  display:flex;align-items:flex-end;
+}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,20,.92) 0%,rgba(26,26,20,.55) 45%,rgba(26,26,20,.15) 100%)}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%;padding:0 2rem 72px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.8);font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  padding:6px 16px;border-radius:20px;margin-bottom:28px;font-weight:500;
+  backdrop-filter:blur(8px);
+}
+.hero-tag span{width:6px;height:6px;background:var(--terra);border-radius:50%}
+h1.hero-h{
+  font-family:var(--font-serif);
+  font-size:clamp(44px,6.5vw,84px);
+  line-height:1.05;font-weight:700;
+  color:#fff;margin-bottom:20px;
+}
+h1.hero-h em{color:#A8D4A0;font-style:italic}
+.hero-p{font-size:17px;color:rgba(255,255,255,.72);max-width:540px;line-height:1.75;margin-bottom:36px;font-weight:300}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--font-sans);font-weight:600;font-size:13px;padding:12px 26px;border-radius:22px;transition:all .22s;cursor:pointer;border:none;letter-spacing:.2px}
+.btn-terra{background:var(--terra);color:#fff}
+.btn-terra:hover{background:var(--terra-light);transform:translateY(-1px)}
+.btn-white{background:#fff;color:var(--green)}
+.btn-white:hover{background:var(--cream);transform:translateY(-1px)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-mid);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+.btn-outline:hover{background:var(--text);color:#fff}
+.btn-outline-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-outline-w:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+/* hero stats */
+.hero-stats{display:flex;gap:40px;border-top:1px solid rgba(255,255,255,.12);padding-top:28px}
+.hstat .n{font-family:var(--font-serif);font-size:36px;font-weight:700;color:#fff;line-height:1}
+.hstat .n em{color:#A8D4A0;font-style:normal}
+.hstat .l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:5px}
+
+/* ── TICKER ── */
+.ticker{background:var(--terra);overflow:hidden;white-space:nowrap;padding:10px 0}
+.ticker-t{display:inline-flex;animation:tick 32s linear infinite}
+.ticker-i{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.9);padding:0 28px;font-weight:500}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+section{padding:88px 2rem}
+.container{max-width:1200px;margin:0 auto}
+.sec-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sec-tag::before{content:'';width:20px;height:1.5px;background:var(--terra)}
+.sec-title{font-family:var(--font-serif);font-size:clamp(28px,4vw,48px);line-height:1.1;color:var(--text);margin-bottom:12px;font-weight:700}
+.sec-title em{color:var(--green);font-style:italic}
+
+/* ── WHAT WE DO — simple icon cards ── */
+.pillars-bg{background:var(--cream)}
+.pillars-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;gap:20px;flex-wrap:wrap}
+.pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pillar{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:10px;padding:32px 24px;
+  transition:all .28s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.pillar::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:var(--green);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.pillar:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.pillar:hover::after{transform:scaleX(1)}
+.pillar-icon{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:18px;
+}
+.p-i1{background:#E8F4EA;} .p-i2{background:#F4EBE3;}
+.p-i3{background:#F0EDE3;} .p-i4{background:#E3EDF4;}
+.p-svg{width:24px;height:24px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pillar-num{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);font-weight:600;margin-bottom:6px}
+.pillar-title{font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.25}
+.pillar-desc{font-size:13px;color:var(--text-mid);line-height:1.7}
+
+/* ── CRISIS BAND ── */
+.crisis{background:var(--ink);padding:72px 2rem}
+.crisis-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.crisis-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terra-light);font-weight:600;margin-bottom:14px}
+.crisis-h{font-family:var(--font-serif);font-size:clamp(28px,4vw,46px);color:#fff;font-weight:700;line-height:1.1;margin-bottom:18px}
+.crisis-h em{color:#A8D4A0;font-style:italic}
+.crisis-p{font-size:15px;color:rgba(255,255,255,.62);line-height:1.8;font-weight:300;margin-bottom:28px}
+.crisis-cards{display:flex;flex-direction:column;gap:16px}
+.crisis-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:22px 24px;
+  display:flex;gap:20px;align-items:flex-start;
+}
+.crisis-num{font-family:var(--font-serif);font-size:40px;font-weight:700;color:var(--terra-light);line-height:1;flex-shrink:0;width:90px}
+.crisis-card h4{font-size:14px;font-weight:600;color:#fff;margin-bottom:5px;line-height:1.3}
+.crisis-card p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6}
+
+/* ── STATS ── */
+.stats-strip{background:var(--green);padding:56px 2rem}
+.stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1)}
+.stat-box{background:var(--green);padding:36px 20px;text-align:center}
+.stat-box .n{font-family:var(--font-serif);font-size:48px;color:#fff;line-height:1;font-weight:700}
+.stat-box .n em{color:#A8D4A0;font-style:normal}
+.stat-box .l{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:2px;margin-top:8px}
+
+/* ── FEATURE QUOTE ── */
+.feature{display:grid;grid-template-columns:1fr 1fr;min-height:500px}
+.feature-img{
+  background:url('https://images.unsplash.com/photo-1461354464878-ad92f492a5a0?w=900&q=80') center/cover no-repeat;
+  position:relative;min-height:400px;
+}
+.feature-img::after{content:'';position:absolute;inset:0;background:rgba(31,92,50,.2)}
+.feature-tag{position:absolute;bottom:24px;left:24px;z-index:2;background:var(--terra);color:#fff;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:20px;font-weight:600}
+.feature-body{background:var(--ink);color:#fff;padding:64px 48px;display:flex;flex-direction:column;justify-content:center}
+.feature-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(168,212,160,.9);font-weight:600;margin-bottom:18px}
+.feature-quote{font-family:var(--font-serif);font-size:clamp(20px,2.5vw,30px);line-height:1.4;font-style:italic;margin-bottom:28px;color:#fff}
+.feature-quote strong{color:#A8D4A0;font-style:normal}
+.feature-attr{font-size:13px;color:rgba(255,255,255,.5)}
+.feature-attr b{display:block;font-family:var(--font-serif);font-size:17px;color:#fff;margin-bottom:3px;font-style:italic}
+
+/* ── SECTORS ── */
+.sectors-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sector-card{
+  background:var(--white);border:1px solid var(--border);border-radius:10px;
+  padding:28px;display:flex;gap:18px;align-items:flex-start;
+  transition:all .22s;cursor:default;
+}
+.sector-card:hover{box-shadow:var(--shadow-md);border-color:var(--green)}
+.sector-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.si-tea{background:#E8F5EA;border:1.5px solid #80C090}
+.si-flower{background:#FBF0F5;border:1.5px solid #D090B0}
+.si-coffee{background:#F5EDE6;border:1.5px solid #C09070}
+.si-pine{background:#EBF2F5;border:1.5px solid #80A8C0}
+.si-sisal{background:#F5F2E6;border:1.5px solid #B8A860}
+.si-ranch{background:#F0EBF5;border:1.5px solid #A080C0}
+.sector-svg{width:22px;height:22px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sector-title{font-family:var(--font-serif);font-size:17px;font-weight:700;margin-bottom:6px;color:var(--text);line-height:1.2}
+.sector-desc{font-size:13px;color:var(--text-mid);line-height:1.65}
+.sector-pill{display:inline-block;margin-top:10px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;background:var(--cream);color:var(--text-light);padding:3px 10px;border-radius:20px;font-weight:600}
+
+/* ── CBA ── */
+.cba-table{width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.cba-table th{background:var(--green);color:#fff;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:13px 18px;text-align:left;font-weight:600}
+.cba-table td{padding:15px 18px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:middle;color:var(--text-mid)}
+.cba-table td strong{color:var(--text)}
+.cba-table tr:last-child td{border-bottom:none}
+.cba-table tr:hover td{background:var(--cream)}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px}
+.badge-active{background:#DCF0DC;color:#1A6B1A}
+.badge-review{background:#FEF5DC;color:#7A5A00}
+.cba-dl{color:var(--terra);font-size:11px;font-weight:700;text-decoration:none;letter-spacing:1px;text-transform:uppercase}
+.cba-dl:hover{text-decoration:underline}
+
+/* ── LEADERS ── */
+.leader-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.leader-card{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .22s;cursor:default}
+.leader-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.leader-img{height:250px;background:var(--cream) center/cover no-repeat;position:relative}
+.leader-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(to top,rgba(26,26,20,.55),transparent)}
+.leader-body{padding:20px 22px}
+.leader-name{font-family:var(--font-serif);font-size:19px;font-weight:700;margin-bottom:3px;color:var(--text);font-style:italic}
+.leader-role{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:10px}
+.leader-bio{font-size:13px;color:var(--text-mid);line-height:1.65}
+
+/* ── MEMBERSHIP ── */
+.mem-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.step{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-n{width:36px;height:36px;background:var(--terra);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;font-family:var(--font-serif)}
+.step-title{font-weight:600;font-size:15px;margin-bottom:5px;color:var(--text)}
+.step-desc{font-size:13px;color:var(--text-mid);line-height:1.6}
+.benefits-box{background:var(--cream);border-radius:10px;padding:24px;margin-top:28px;border:1px solid var(--border)}
+.benefits-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.benefits-list li{display:flex;gap:10px;font-size:13px;color:var(--text-mid);align-items:flex-start}
+.benefits-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+.form-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:36px;box-shadow:var(--shadow)}
+.form-ttl{font-family:var(--font-serif);font-size:24px;font-weight:700;margin-bottom:24px;color:var(--text);font-style:italic}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--text-light);margin-bottom:6px}
+.fg input,.fg select,.fg textarea{width:100%;border:1.5px solid var(--border);border-radius:var(--radius);padding:10px 13px;font-family:var(--font-sans);font-size:14px;color:var(--text);background:var(--white);outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,92,50,.06)}
+.fg textarea{height:100px;resize:vertical}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dues-note{font-size:12px;color:var(--text-mid);background:var(--cream);padding:11px 14px;border-radius:var(--radius);margin:4px 0 2px;line-height:1.6;border-left:3px solid var(--terra)}
+.form-btn{width:100%;background:var(--green);color:#fff;border:none;border-radius:22px;padding:13px;font-family:var(--font-sans);font-size:13px;font-weight:600;cursor:pointer;transition:all .22s;margin-top:8px}
+.form-btn:hover{background:var(--green-mid);box-shadow:0 6px 20px rgba(31,92,50,.2)}
+.form-btn:disabled{background:#94a3b8;cursor:not-allowed}
+.form-feedback{display:none;margin-top:14px;padding:12px 14px;border-radius:var(--radius);font-size:13px;font-weight:500}
+.form-feedback.success{background:#DCF0DC;color:#1A6B1A;display:block}
+.form-feedback.error{background:#F5DCDC;color:#8A1A1A;display:block}
+.spinner{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── NEWS ── */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.news-card{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .22s;cursor:default}
+.news-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.news-img{height:190px;overflow:hidden;background:var(--cream)}
+.news-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.news-card:hover .news-img img{transform:scale(1.05)}
+.news-body{padding:20px}
+.news-meta{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:8px}
+.news-title{font-family:var(--font-serif);font-size:16px;font-weight:700;line-height:1.35;margin-bottom:8px;color:var(--text)}
+.news-deck{font-size:13px;color:var(--text-mid);line-height:1.65}
+.news-more{display:inline-block;margin-top:12px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--green);text-decoration:none;border-bottom:1px solid var(--green)}
+.news-more:hover{color:var(--terra);border-color:var(--terra)}
+
+/* ── CONTACT ── */
+.contact-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
+.contact-block{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.contact-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.contact-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:7px}
+.contact-block p{font-size:14px;line-height:1.75;color:var(--text-mid)}
+.contact-block a{color:var(--green);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.contact-block a:hover{border-color:var(--green)}
+
+/* ── PAGE HERO ── */
+.page-hero{background:var(--green);padding:68px 2rem 56px;border-bottom:3px solid var(--terra)}
+.page-hero-inner{max-width:1200px;margin:0 auto}
+.page-hero-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(168,212,160,.9);font-weight:600;margin-bottom:12px}
+.page-hero-title{font-family:var(--font-serif);font-size:clamp(36px,6vw,72px);color:#fff;line-height:.98;font-weight:700}
+.page-hero-title em{color:#A8D4A0;font-style:italic}
+.page-hero-sub{font-size:15px;color:rgba(255,255,255,.6);margin-top:14px;max-width:520px;font-weight:300;line-height:1.75}
+
+/* ── TIMELINE ── */
+.timeline-item{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--border)}
+.timeline-item:last-child{border-bottom:none}
+.tl-year{font-family:var(--font-serif);font-size:14px;font-weight:700;color:var(--terra);letter-spacing:.5px;padding-top:3px;font-style:italic}
+.tl-h{font-size:15px;font-weight:600;margin-bottom:5px;color:var(--text)}
+.tl-p{font-size:13px;color:var(--text-mid);line-height:1.65}
+
+/* ── ABOUT ── */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-img{background:url('https://images.unsplash.com/photo-1599507593548-0187ac4043c5?w=800&q=80') center/cover no-repeat;min-height:440px;border-radius:10px;position:relative;overflow:hidden}
+.about-img::after{content:'';position:absolute;inset:0;background:rgba(31,92,50,.08);border-radius:10px}
+.about-text p{font-size:15px;color:var(--text-mid);line-height:1.8;margin-bottom:14px}
+
+/* ── CTA ── */
+.cta-band{background:var(--green);padding:80px 2rem;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=40') center/cover;opacity:.07}
+.cta-inner{position:relative;z-index:1}
+.cta-band h2{font-family:var(--font-serif);font-size:clamp(28px,4.5vw,56px);color:#fff;margin-bottom:14px;font-weight:700;line-height:1.1;font-style:italic}
+.cta-band p{color:rgba(255,255,255,.7);font-size:16px;max-width:520px;margin:0 auto 32px;font-weight:300;line-height:1.75}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(255,255,255,.65);padding:56px 2rem 28px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand p{font-size:13px;margin-top:14px;color:rgba(255,255,255,.4);max-width:240px;line-height:1.7}
+.footer-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.footer-badge{font-size:9px;letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.35);padding:3px 9px;border-radius:3px}
+.footer-col h5{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#fff;font-weight:600;margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-col a{text-decoration:none;font-size:13px;color:rgba(255,255,255,.45);transition:color .2s}
+.footer-col a:hover{color:rgba(168,212,160,.9)}
+.footer-bottom{max-width:1200px;margin:24px auto 0;display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.25);flex-wrap:wrap;gap:6px}
+
+/* ── FADE ── */
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .pillars-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .leader-grid{grid-template-columns:repeat(2,1fr)}
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .crisis-inner{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .feature{grid-template-columns:1fr}.feature-body{padding:40px 28px}
+  .mem-layout,.contact-layout,.about-split{grid-template-columns:1fr}
+  .sectors-grid,.leader-grid,.news-grid,.pillars-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}
+  section{padding:64px 1.25rem}
+  .hero-stats{flex-wrap:wrap;gap:20px}
+  .timeline-item{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showPage('home');return false;">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-13.5 3.5"/></svg></div>
+      <div class="logo-words"><strong>KPAWU</strong><span>Est. 1963 · Nakuru</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+      <li><a href="#" onclick="showPage('about');return false;">About</a></li>
+      <li><a href="#" onclick="showPage('leadership');return false;">Leadership</a></li>
+      <li><a href="#" onclick="showPage('sectors');return false;">Sectors</a></li>
+      <li><a href="#" onclick="showPage('cba');return false;">CBAs</a></li>
+      <li><a href="#" onclick="showPage('news');return false;">News</a></li>
+      <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+      <li><a href="#" onclick="showPage('membership');return false;" class="nav-cta">Join →</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob-nav" id="mobNav">
+  <a href="#" onclick="showPage('home');toggleMenu();return false;">Home</a>
+  <a href="#" onclick="showPage('about');toggleMenu();return false;">About</a>
+  <a href="#" onclick="showPage('leadership');toggleMenu();return false;">Leadership</a>
+  <a href="#" onclick="showPage('sectors');toggleMenu();return false;">Sectors</a>
+  <a href="#" onclick="showPage('cba');toggleMenu();return false;">CBAs</a>
+  <a href="#" onclick="showPage('news');toggleMenu();return false;">News</a>
+  <a href="#" onclick="showPage('contact');toggleMenu();return false;">Contact</a>
+  <a href="#" onclick="showPage('membership');toggleMenu();return false;" style="color:rgba(168,212,160,.9)">Join →</a>
+</div>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="page-home" class="page active">
+
+  <section class="hero" style="padding:0">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span></span>Kenya Plantation & Agricultural Workers Union · Est. 1963</div>
+      <h1 class="hero-h">Rooted in the Soil.<br><em>Rising for the Worker.</em></h1>
+      <p class="hero-p">Protecting 200,000 tea pickers, flower farm workers, coffee growers, and plantation labourers across every corner of Kenya — since the year of independence.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn btn-terra" onclick="showPage('membership');return false;">Become a Member</a>
+        <a href="#" class="btn btn-outline-w" onclick="showPage('about');return false;">Our Mission →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="n">200<em>K</em></div><div class="l">Members</div></div>
+        <div class="hstat"><div class="n">1963</div><div class="l">Founded</div></div>
+        <div class="hstat"><div class="n">47</div><div class="l">Counties</div></div>
+        <div class="hstat"><div class="n">ILO</div><div class="l">Governing Body</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-t">
+    <span class="ticker-i">Tea Workers Rights</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Flower Farm Protection</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Coffee Sector CBAs</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Anti-Mechanisation</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Del Monte CBA 2025</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Child Labour Elimination</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Fair Trade Compliance</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">COTU-K Affiliated</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Tea Workers Rights</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Flower Farm Protection</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Coffee Sector CBAs</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Anti-Mechanisation</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Del Monte CBA 2025</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Child Labour Elimination</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">Fair Trade Compliance</span><span class="ticker-i">✦</span>
+    <span class="ticker-i">COTU-K Affiliated</span><span class="ticker-i">✦</span>
+  </div></div>
+
+  <!-- PILLARS -->
+  <section class="pillars-bg">
+    <div class="container">
+      <div class="pillars-hdr">
+        <div>
+          <div class="sec-tag">What We Do</div>
+          <h2 class="sec-title">Four pillars.<br><em>One union.</em></h2>
+        </div>
+        <p style="max-width:320px;font-size:15px;color:var(--text-mid);line-height:1.75">From the tea estates of Kericho to the flower farms of Naivasha — we fight for every worker whose hands feed and clothe the world.</p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar fade-up">
+          <div class="pillar-icon p-i1"><svg class="p-svg" style="stroke:var(--green)" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M3 9l4 8M3 9l4-8M17 9l4 8M17 9l4-8M3 9h18"/></svg></div>
+          <div class="pillar-num">01 · Collective Bargaining</div>
+          <div class="pillar-title">Wages Won at the Table</div>
+          <div class="pillar-desc">Negotiating CBAs with AEA, KTGA, FKE, Del Monte and others — covering wages, house allowances, medical cover and annual increments.</div>
+        </div>
+        <div class="pillar fade-up">
+          <div class="pillar-icon p-i2"><svg class="p-svg" style="stroke:var(--terra)" viewBox="0 0 24 24"><path d="M14 14l6 6M3.5 10.5l7-7 3 3-7 7-3-3z"/></svg></div>
+          <div class="pillar-num">02 · Legal Advocacy</div>
+          <div class="pillar-title">Justice in the Courts</div>
+          <div class="pillar-desc">Defending members against unfair termination, illegal layoffs and CBA violations at the Employment & Labour Relations Court nationwide.</div>
+        </div>
+        <div class="pillar fade-up">
+          <div class="pillar-icon p-i3"><svg class="p-svg" style="stroke:var(--gold)" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+          <div class="pillar-num">03 · Anti-Mechanisation</div>
+          <div class="pillar-title">Jobs Before Machines</div>
+          <div class="pillar-desc">Fighting displacement of 70,000+ tea pickers by mechanical harvesters — winning caps, pushing for balance, protecting livelihoods across Kericho and Bomet.</div>
+        </div>
+        <div class="pillar fade-up">
+          <div class="pillar-icon p-i4"><svg class="p-svg" style="stroke:#3A70A0" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="pillar-num">04 · Child Labour</div>
+          <div class="pillar-title">Protecting Young Lives</div>
+          <div class="pillar-desc">Leading Kenya's effort to eliminate child labour from agriculture, partnering with Fair Trade certifiers to implement global labour standards on every farm.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="n">200<em>K</em></div><div class="l">Members Represented</div></div>
+      <div class="stat-box"><div class="n">1963</div><div class="l">Year Founded</div></div>
+      <div class="stat-box"><div class="n">65<em>%</em></div><div class="l">Machine Cap Won for Tea</div></div>
+      <div class="stat-box"><div class="n">ILO</div><div class="l">Governing Body Seat</div></div>
+    </div>
+  </div>
+
+  <!-- CRISIS -->
+  <div class="crisis">
+    <div class="crisis-inner">
+      <div>
+        <div class="crisis-label">The Battles We Are Fighting Now</div>
+        <h2 class="crisis-h">Machines. Layoffs.<br><em>We are not backing down.</em></h2>
+        <p class="crisis-p">Two crises are reshaping Kenya's agricultural workforce. Over 70,000 tea pickers displaced by machines. Thousands of flower farm workers illegally converted from permanent staff to short-term contractors. KPAWU is fighting on both fronts.</p>
+        <a href="#" class="btn btn-terra" onclick="showPage('news');return false;">Latest Updates →</a>
+      </div>
+      <div class="crisis-cards">
+        <div class="crisis-card fade-up">
+          <div class="crisis-num">70K+</div>
+          <div><h4>Tea Pickers Displaced by Mechanical Harvesters</h4><p>KPAWU won a 65% machine cap from Lipton and Browns Tea — now pushing for a 50/50 split in the next round of negotiations.</p></div>
+        </div>
+        <div class="crisis-card fade-up">
+          <div class="crisis-num">2K+</div>
+          <div><h4>Flower Farm Workers on Illegal Contracts</h4><p>Oserian Development Company laid off 800 permanent workers in 2025, placing remaining staff on contracts with 50% pay cuts. KPAWU raised formal alarm.</p></div>
+        </div>
+        <div class="crisis-card fade-up">
+          <div class="crisis-num">65%</div>
+          <div><h4>Machine Cap Won — Next Target: 50/50</h4><p>Following protests in Kericho, tea estates agreed to limit mechanical harvesting. We push for more in the next CBA cycle.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE -->
+  <section style="padding:0">
+    <div class="feature">
+      <div class="feature-img"><div class="feature-tag">✦ General Secretary · Francis Atwoli</div></div>
+      <div class="feature-body">
+        <div class="feature-label">General Secretary · KPAWU & COTU-K</div>
+        <blockquote class="feature-quote">"The tea picker who wakes before dawn to harvest what the world drinks deserves more than poverty wages. <strong>We will never stop fighting for that.</strong>"</blockquote>
+        <div class="feature-attr">
+          <b>Francis Atwoli</b>
+          General Secretary, KPAWU · Re-elected January 2026<br>Secretary General, COTU-K · Fifth ILO Governing Body Term
+        </div>
+        <div style="margin-top:28px"><a href="#" class="btn btn-outline-w" onclick="showPage('leadership');return false;">Meet the Leadership</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORS PREVIEW -->
+  <section>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:14px">
+        <div><div class="sec-tag">Sectors We Cover</div><h2 class="sec-title">From tea terraces<br><em>to flower greenhouses.</em></h2></div>
+        <a href="#" onclick="showPage('sectors');return false;" class="btn btn-outline">All Sectors →</a>
+      </div>
+      <div class="sectors-grid">
+        <div class="sector-card fade-up">
+          <div class="sector-icon si-tea"><svg class="sector-svg" style="stroke:#3A8A4A" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-13.5 3.5"/></svg></div>
+          <div><div class="sector-title">Tea Plantations</div><div class="sector-desc">Kenya's largest agricultural employer. KPAWU represents pickers, factory workers and estate staff — fighting to protect jobs against mechanisation in Kericho, Nandi, Bomet and Nyamira.</div><span class="sector-pill">Tea Sector</span></div>
+        </div>
+        <div class="sector-card fade-up">
+          <div class="sector-icon si-flower"><svg class="sector-svg" style="stroke:#C060A0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2a3 3 0 000 6M12 16a3 3 0 000 6M2 12a3 3 0 006 0M16 12a3 3 0 006 0"/></svg></div>
+          <div><div class="sector-title">Flower Farms (Floriculture)</div><div class="sector-desc">Export roses and cut flowers for European markets. Workers at Oserian, Maridadi, Karuturi and others in Naivasha, Nyandarua and Thika — fighting illegal contractor conversions.</div><span class="sector-pill">Floriculture</span></div>
+        </div>
+        <div class="sector-card fade-up">
+          <div class="sector-icon si-coffee"><svg class="sector-svg" style="stroke:#A07050" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg></div>
+          <div><div class="sector-title">Coffee Plantations</div><div class="sector-desc">Pickers and estate staff across Kenya's coffee belt — Central Province, Mount Kenya and Western Kenya. KPAWU implements Fair Trade labour standards for international certification.</div><span class="sector-pill">Coffee</span></div>
+        </div>
+        <div class="sector-card fade-up">
+          <div class="sector-icon si-pine"><svg class="sector-svg" style="stroke:#5088B0" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+          <div><div class="sector-title">Pineapple & Del Monte</div><div class="sector-desc">Workers at Del Monte Kenya's pineapple farming and processing operations in Thika. The 2025–2027 CBA secured 6–9% wage increases for approximately 7,000 workers.</div><span class="sector-pill">Pineapple</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <div class="cta-inner">
+      <h2>The land feeds Kenya.<br>The worker feeds the land.</h2>
+      <p>Tea. Coffee. Flowers. Pineapples. Sisal. Every crop Kenya exports was planted, grown and harvested by a worker who deserves fair wages and a union in their corner.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn btn-white" onclick="showPage('membership');return false;">Join KPAWU Today</a>
+        <a href="#" class="btn btn-outline-w" onclick="showPage('contact');return false;">Talk to an Organizer</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero"><div class="page-hero-inner">
+    <div class="page-hero-tag">About the Union</div>
+    <h1 class="page-hero-title">Born the year<br>Kenya was <em>free.</em></h1>
+    <p class="page-hero-sub">Established in 1963 through the amalgamation of Kenya's agricultural sub-sector unions — built to protect every hand that works the land.</p>
+  </div></div>
+  <section><div class="container">
+    <div class="about-split">
+      <div>
+        <div class="sec-tag">Our Mission</div>
+        <h2 class="sec-title">Defend the worker.<br><em>Always.</em></h2>
+        <div class="about-text">
+          <p>KPAWU is Kenya's primary trade union for agricultural workers — representing approximately 200,000 members across tea, coffee, flower, sisal, pineapple, sugar and plantation sectors. We negotiate Collective Bargaining Agreements, defend members in court, and fight for every worker whose labour sustains Kenya's agricultural economy.</p>
+          <p>We are at the forefront of Kenya's most urgent labour battles: the fight against mechanical tea harvesting that has displaced over 70,000 workers, the systematic conversion of permanent flower farm workers to short-term contracts, and the ongoing push for living wages across all sectors.</p>
+          <p>Affiliated to COTU-K, and through General Secretary Francis Atwoli's fifth consecutive seat on the ILO Governing Body in Geneva, KPAWU's voice reaches from the tea terraces of Kericho to the floors of the United Nations.</p>
+        </div>
+      </div>
+      <div class="about-img"></div>
+    </div>
+  </div></section>
+  <section style="background:var(--cream)"><div class="container">
+    <div class="sec-tag">History</div>
+    <h2 class="sec-title" style="margin-bottom:40px">Decades in the field.</h2>
+    <div>
+      <div class="timeline-item fade-up"><div class="tl-year">1963</div><div><div class="tl-h">Founded at independence</div><div class="tl-p">Established through amalgamation of Kenya's agricultural sub-sector unions — born the same year as Kenya's independence, with the same conviction that workers deserved to be free.</div></div></div>
+      <div class="timeline-item fade-up"><div class="tl-year">2001</div><div><div class="tl-h">Francis Atwoli takes the helm</div><div class="tl-p">Begins a transformational era of expanded membership, aggressive CBA negotiations, and international engagement with ILO and global labour bodies.</div></div></div>
+      <div class="timeline-item fade-up"><div class="tl-year">2016</div><div><div class="tl-h">Landmark horticulture CBA</div><div class="tl-p">CBA with AEA establishes KES 8,750 monthly minimum wage for horticulture workers — a critical step toward living wages for women in vulnerable flower farm roles.</div></div></div>
+      <div class="timeline-item fade-up"><div class="tl-year">2023</div><div><div class="tl-h">Tea CBA with KTGA — three regions</div><div class="tl-p">Signed CBA with Kenya Tea Growers Association covering Kericho, Sotik Nandi and Limuru branches, brokered in partnership with FKE.</div></div></div>
+      <div class="timeline-item fade-up"><div class="tl-year">2024</div><div><div class="tl-h">Fifth ILO Governing Body term</div><div class="tl-p">Atwoli re-elected for a record fifth term in Geneva — the longest-serving member in ILO Governing Body history.</div></div></div>
+      <div class="timeline-item fade-up"><div class="tl-year">Oct 2025</div><div><div class="tl-h">Del Monte CBA — 7,000 workers win 6–9% wage hike</div><div class="tl-p">Landmark agreement with Del Monte Kenya effective 2025–2027 secures wage increases, enhanced house allowances and retained medical and education benefits.</div></div></div>
+      <div class="timeline-item fade-up"><div class="tl-year">Jan 2026</div><div><div class="tl-h">Atwoli re-elected unopposed for fifth KPAWU term</div><div class="tl-p">Re-appointed at Quinquennial Conference in Kisumu. Union endorses Atwoli for sixth COTU-K term, scheduled August 2026.</div></div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ══════════ LEADERSHIP ══════════ -->
+<div id="page-leadership" class="page">
+  <div class="page-hero"><div class="page-hero-inner">
+    <div class="page-hero-tag">Union Leadership</div>
+    <h1 class="page-hero-title">The voice of<br><em>200,000 workers.</em></h1>
+    <p class="page-hero-sub">Led by Kenya's most experienced trade unionist — our team fights for agricultural workers from the Mara to Mount Kenya.</p>
+  </div></div>
+  <section><div class="container">
+    <div class="sec-tag">Executive Committee</div>
+    <h2 class="sec-title" style="margin-bottom:40px">Rooted in the movement.</h2>
+    <div class="leader-grid">
+      <div class="leader-card fade-up"><div class="leader-img" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80')"></div><div class="leader-body"><div class="leader-name">Francis Atwoli</div><div class="leader-role">General Secretary · KPAWU & COTU-K</div><div class="leader-bio">Re-elected unopposed January 2026 for a fifth term. Secretary General of COTU-K since 2001. Record fifth ILO Governing Body member — the longest-serving in history.</div></div></div>
+      <div class="leader-card fade-up"><div class="leader-img" style="background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80')"></div><div class="leader-body"><div class="leader-name">Thomas Kipkemboi</div><div class="leader-role">Deputy General Secretary</div><div class="leader-bio">Leads CBA negotiations with tea growers and the AEA. Central to securing agreements in Kericho, Nandi and Bomet counties.</div></div></div>
+      <div class="leader-card fade-up"><div class="leader-img" style="background-image:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80')"></div><div class="leader-body"><div class="leader-name">Margaret Waweru</div><div class="leader-role">Treasurer</div><div class="leader-bio">Oversees KPAWU's financial management including agency fee collection, member dues and welfare fund disbursements across all 47 counties.</div></div></div>
+      <div class="leader-card fade-up"><div class="leader-img" style="background-image:url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80')"></div><div class="leader-body"><div class="leader-name">Henry Omasire</div><div class="leader-role">National Organising Secretary</div><div class="leader-bio">Leading voice in the anti-mechanisation campaign. Documented job losses across Nandi, Kericho, Bomet and Nyamira counties and coordinated worker action.</div></div></div>
+      <div class="leader-card fade-up"><div class="leader-img" style="background-image:url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&q=80')"></div><div class="leader-body"><div class="leader-name">Purity Njoroge</div><div class="leader-role">Women's Rights Officer</div><div class="leader-bio">Champions the rights of women in Kenya's agricultural sector — the majority of flower farm and tea picking workers. Leads gender equality and maternity rights campaigns.</div></div></div>
+      <div class="leader-card fade-up"><div class="leader-img" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80')"></div><div class="leader-body"><div class="leader-name">Peter Ochieng</div><div class="leader-role">Legal Officer & Court Representative</div><div class="leader-bio">Represents KPAWU members at the Employment & Labour Relations Court. Has handled hundreds of unfair dismissal and CBA enforcement cases across Kenya's plantation regions.</div></div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ══════════ SECTORS ══════════ -->
+<div id="page-sectors" class="page">
+  <div class="page-hero"><div class="page-hero-inner">
+    <div class="page-hero-tag">Sectors We Represent</div>
+    <h1 class="page-hero-title">Every crop.<br>Every county.<br><em>Every worker.</em></h1>
+    <p class="page-hero-sub">From the rolling tea hills of Kericho to the pineapple fields of Thika — if you work Kenya's land, this is your union.</p>
+  </div></div>
+  <section><div class="container">
+    <div class="sectors-grid">
+      <div class="sector-card fade-up" style="flex-direction:column;gap:14px">
+        <div style="display:flex;gap:14px;align-items:center"><div class="sector-icon si-tea"><svg class="sector-svg" style="stroke:#3A8A4A" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-13.5 3.5"/></svg></div><div><div class="sector-title" style="margin-bottom:3px">Tea Plantations</div><span class="sector-pill">Kericho · Nandi · Nyamira · Limuru</span></div></div>
+        <div class="sector-desc">Kenya's largest agricultural employer. KPAWU represents pickers, factory workers and estate staff at Eastern Produce, Williamson Tea, James Finlay, Lipton and Browns Tea. Fighting to protect 70,000+ jobs threatened by mechanisation.</div>
+      </div>
+      <div class="sector-card fade-up" style="flex-direction:column;gap:14px">
+        <div style="display:flex;gap:14px;align-items:center"><div class="sector-icon si-flower"><svg class="sector-svg" style="stroke:#C060A0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2a3 3 0 000 6M12 16a3 3 0 000 6M2 12a3 3 0 006 0M16 12a3 3 0 006 0"/></svg></div><div><div class="sector-title" style="margin-bottom:3px">Flower Farms (Floriculture)</div><span class="sector-pill">Naivasha · Nyandarua · Thika</span></div></div>
+        <div class="sector-desc">Export roses and cut flowers for European markets. Workers at Oserian, Maridadi, Bohemian, Karuturi and Marginpar. KPAWU fighting illegal conversion of permanent staff to casual contracts stripping workers of housing, medical and education benefits.</div>
+      </div>
+      <div class="sector-card fade-up" style="flex-direction:column;gap:14px">
+        <div style="display:flex;gap:14px;align-items:center"><div class="sector-icon si-coffee"><svg class="sector-svg" style="stroke:#A07050" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg></div><div><div class="sector-title" style="margin-bottom:3px">Coffee Plantations</div><span class="sector-pill">Central Province · Mount Kenya · Western</span></div></div>
+        <div class="sector-desc">Pickers, pulping station workers and estate staff across Kenya's coffee belt. KPAWU implements Fair Trade labour standards required for international certification — ensuring coffee supply chain workers are fairly compensated and protected.</div>
+      </div>
+      <div class="sector-card fade-up" style="flex-direction:column;gap:14px">
+        <div style="display:flex;gap:14px;align-items:center"><div class="sector-icon si-pine"><svg class="sector-svg" style="stroke:#5088B0" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><div><div class="sector-title" style="margin-bottom:3px">Pineapple & Del Monte Operations</div><span class="sector-pill">Thika · Murang'a</span></div></div>
+        <div class="sector-desc">Workers at Del Monte Kenya's farming and processing operations — Kenya's largest fruit plantation. The landmark 2025–2027 CBA secured 6–9% wage increases for approximately 7,000 workers plus enhanced house allowances and retained medical benefits.</div>
+      </div>
+      <div class="sector-card fade-up" style="flex-direction:column;gap:14px">
+        <div style="display:flex;gap:14px;align-items:center"><div class="sector-icon si-sisal"><svg class="sector-svg" style="stroke:#909040" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg></div><div><div class="sector-title" style="margin-bottom:3px">Sisal & Sugar Plantations</div><span class="sector-pill">Eastern · Nyanza · Coast</span></div></div>
+        <div class="sector-desc">Workers in Kenya's sisal and sugar cane industries. CBAs covering 5–12% annual wage increments, overtime rates, 60-day full-pay sick leave and free medical care for permanent employees at Mumias Sugar and coastal sisal estates.</div>
+      </div>
+      <div class="sector-card fade-up" style="flex-direction:column;gap:14px">
+        <div style="display:flex;gap:14px;align-items:center"><div class="sector-icon si-ranch"><svg class="sector-svg" style="stroke:#9070BF" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><div class="sector-title" style="margin-bottom:3px">Ranches & Conservancy Farms</div><span class="sector-pill">Laikipia · Rift Valley · Narok</span></div></div>
+        <div class="sector-desc">Livestock workers, farm managers and labourers at Kenya's large private ranches and conservancy agricultural operations. KPAWU has recently signed dedicated CBAs for the ranchers and conservancies sector.</div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ══════════ CBA ══════════ -->
+<div id="page-cba" class="page">
+  <div class="page-hero"><div class="page-hero-inner">
+    <div class="page-hero-tag">Collective Bargaining Agreements</div>
+    <h1 class="page-hero-title">Every agreement.<br><em>Every word won.</em></h1>
+    <p class="page-hero-sub">From the tea estates of Kericho to the pineapple fields of Thika — our CBAs are the foundation of every agricultural worker's rights.</p>
+  </div></div>
+  <section><div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:14px">
+      <div><div class="sec-tag">CBA Library</div><h2 class="sec-title" style="margin-bottom:0;font-size:clamp(22px,3vw,34px)">Active Agreements</h2></div>
+      <a href="#" class="btn btn-terra" onclick="showPage('contact');return false;">Request a CBA Copy</a>
+    </div>
+    <table class="cba-table">
+      <thead><tr><th>Employer / Association</th><th>Sector</th><th>Status</th><th>Doc</th></tr></thead>
+      <tbody>
+        <tr class="fade-up"><td><strong>Del Monte Kenya Limited</strong><br><small style="color:var(--text-light);font-size:12px">Thika · ~7,000 workers · 6–9% wage hike</small></td><td style="font-size:12px;color:var(--text-light)">Pineapple</td><td><span class="badge badge-active">Active · 2025–2027</span></td><td><a href="#" class="cba-dl">↓ PDF</a></td></tr>
+        <tr class="fade-up"><td><strong>Kenya Tea Growers Assoc. (KTGA)</strong><br><small style="color:var(--text-light);font-size:12px">Kericho, Sotik Nandi & Limuru Branches</small></td><td style="font-size:12px;color:var(--text-light)">Tea</td><td><span class="badge badge-active">Active · 2023–2025</span></td><td><a href="#" class="cba-dl">↓ PDF</a></td></tr>
+        <tr class="fade-up"><td><strong>Eastern Produce Kenya Ltd</strong><br><small style="color:var(--text-light);font-size:12px">8% backdated 2022 · 7% for 2023 · 6,000+ workers</small></td><td style="font-size:12px;color:var(--text-light)">Tea</td><td><span class="badge badge-active">Active · 2024–2026</span></td><td><a href="#" class="cba-dl">↓ PDF</a></td></tr>
+        <tr class="fade-up"><td><strong>Agricultural Employers Assoc. (AEA)</strong><br><small style="color:var(--text-light);font-size:12px">Horticulture sector · Minimum KES 8,750/month</small></td><td style="font-size:12px;color:var(--text-light)">Horticulture</td><td><span class="badge badge-review">Under Review · 2026</span></td><td><a href="#" class="cba-dl">↓ PDF</a></td></tr>
+        <tr class="fade-up"><td><strong>Ranchers & Conservancies Sector</strong><br><small style="color:var(--text-light);font-size:12px">Laikipia, Rift Valley, Maasai Mara</small></td><td style="font-size:12px;color:var(--text-light)">Ranches</td><td><span class="badge badge-active">Active · 2024–2026</span></td><td><a href="#" class="cba-dl">↓ PDF</a></td></tr>
+        <tr class="fade-up"><td><strong>Tea Cooperative Sector (AEA/FKE)</strong><br><small style="color:var(--text-light);font-size:12px">Small-scale tea cooperative workers</small></td><td style="font-size:12px;color:var(--text-light)">Tea Co-ops</td><td><span class="badge badge-active">Active · 2025–2027</span></td><td><a href="#" class="cba-dl">↓ PDF</a></td></tr>
+        <tr class="fade-up"><td><strong>Flower Farm Employers (AEA)</strong><br><small style="color:var(--text-light);font-size:12px">Naivasha, Nyandarua, Thika floriculture</small></td><td style="font-size:12px;color:var(--text-light)">Floriculture</td><td><span class="badge badge-review">Under Negotiation · 2026</span></td><td><a href="#" class="cba-dl">↓ PDF</a></td></tr>
+        <tr class="fade-up"><td><strong>Sisal & Sugar Sector (AEA)</strong><br><small style="color:var(--text-light);font-size:12px">5–12% annual increments · 60-day full sick leave</small></td><td style="font-size:12px;color:var(--text-light)">Sisal/Sugar</td><td><span class="badge badge-active">Active · 2024–2026</span></td><td><a href="#" class="cba-dl">↓ PDF</a></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--text-light);margin-top:12px">Contact KPAWU's Nakuru headquarters to request any specific CBA document or enquire about your employer's current agreement.</p>
+  </div></section>
+</div>
+
+<!-- ══════════ MEMBERSHIP ══════════ -->
+<div id="page-membership" class="page">
+  <div class="page-hero"><div class="page-hero-inner">
+    <div class="page-hero-tag">Join the Union</div>
+    <h1 class="page-hero-title">Your union.<br><em>Your harvest.</em></h1>
+    <p class="page-hero-sub">200,000 workers are already protected. Join the union that has fought for Kenya's agricultural workers since 1963.</p>
+  </div></div>
+  <section><div class="container">
+    <div class="mem-layout">
+      <div>
+        <div class="sec-tag">How to Join</div>
+        <h2 class="sec-title" style="margin-bottom:28px">Three steps to protection.</h2>
+        <div>
+          <div class="step fade-up"><div class="step-n">1</div><div><div class="step-title">Fill in your application</div><div class="step-desc">Complete the form with your employer, farm, sector and contact details — online in minutes or visit our Nakuru headquarters.</div></div></div>
+          <div class="step fade-up"><div class="step-n">2</div><div><div class="step-title">Pay your registration fee</div><div class="step-desc">One-time KES 200 via M-Pesa to KPAWU Paybill. Monthly dues deducted via checkoff from your employer or paid directly.</div></div></div>
+          <div class="step fade-up"><div class="step-n">3</div><div><div class="step-title">Receive your membership card</div><div class="step-desc">Digital card within 48 hours. You are now protected by KPAWU's full legal team, CBAs and 60+ years of advocacy.</div></div></div>
+        </div>
+        <div class="benefits-box">
+          <div class="sec-tag">Member Benefits</div>
+          <ul class="benefits-list">
+            <li>CBA-protected wages, house allowances & overtime</li>
+            <li>Free legal representation at Employment Court</li>
+            <li>Hospitalisation and medical insurance advocacy</li>
+            <li>Education benefits and school fee support</li>
+            <li>Maternity and sick leave protection</li>
+            <li>Anti-mechanisation fight and job protection</li>
+          </ul>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-ttl">Membership Application</div>
+        <div class="f-row">
+          <div class="fg"><label>Full Name *</label><input type="text" id="m-name" placeholder="Your full name"/></div>
+          <div class="fg"><label>National ID *</label><input type="text" id="m-id" placeholder="ID number"/></div>
+        </div>
+        <div class="fg"><label>Phone Number (M-Pesa) *</label><input type="tel" id="m-phone" placeholder="+254 7XX XXX XXX"/></div>
+        <div class="fg"><label>Employer / Farm / Plantation *</label><input type="text" id="m-employer" placeholder="Name of your employer or farm"/></div>
+        <div class="f-row">
+          <div class="fg"><label>Sector *</label><select id="m-sector"><option value="">Select sector</option><option>Tea Plantation</option><option>Flower Farm (Floriculture)</option><option>Coffee Plantation</option><option>Pineapple / Del Monte</option><option>Sisal Plantation</option><option>Sugar Cane</option><option>Ranch / Conservancy Farm</option><option>Other Agricultural</option></select></div>
+          <div class="fg"><label>County *</label><select id="m-county"><option value="">Select county</option><option>Kericho</option><option>Bomet</option><option>Nandi</option><option>Nyamira</option><option>Naivasha / Nakuru</option><option>Thika / Kiambu</option><option>Nyandarua</option><option>Murang'a</option><option>Laikipia</option><option>Narok</option><option>Other</option></select></div>
+        </div>
+        <div class="dues-note">Monthly dues: <strong>KES 300</strong> (permanent) · <strong>KES 150</strong> (casual/seasonal). Registration fee: <strong>KES 200</strong> one-time via M-Pesa.</div>
+        <button class="form-btn" id="memberBtn" onclick="submitMembership()">
+          <span id="memberBtnText">Submit Application</span>
+          <div class="spinner" id="memberSpinner"></div>
+        </button>
+        <div class="form-feedback" id="memberFeedback"></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ══════════ NEWS ══════════ -->
+<div id="page-news" class="page">
+  <div class="page-hero"><div class="page-hero-inner">
+    <div class="page-hero-tag">Union News & Updates</div>
+    <h1 class="page-hero-title">From the fields.<br><em>For the workers.</em></h1>
+    <p class="page-hero-sub">CBA victories, court wins, mechanisation battles and worker stories from across Kenya's plantation regions.</p>
+  </div></div>
+  <section><div class="container">
+    <div class="news-grid">
+      <div class="news-card fade-up"><div class="news-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=70" alt="Tea"/></div><div class="news-body"><div class="news-meta">Oct 2025 · CBA Victory</div><div class="news-title">Del Monte: 7,000 Workers Win 6–9% Pay Rise</div><div class="news-deck">Landmark 2025–2027 agreement secures wage increases for Kenya's largest pineapple operation plus enhanced house allowances and retained benefits.</div><a href="#" class="news-more">Read More →</a></div></div>
+      <div class="news-card fade-up"><div class="news-img"><img src="https://images.unsplash.com/photo-1461354464878-ad92f492a5a0?w=600&q=70" alt="Farm"/></div><div class="news-body"><div class="news-meta">Jan 2026 · Leadership</div><div class="news-title">Atwoli Re-elected Unopposed for Fifth KPAWU Term</div><div class="news-deck">Re-appointed at Quinquennial Conference in Kisumu. Endorsed for sixth term as COTU-K Secretary General, August 2026.</div><a href="#" class="news-more">Read More →</a></div></div>
+      <div class="news-card fade-up"><div class="news-img"><img src="https://images.unsplash.com/photo-1599507593548-0187ac4043c5?w=600&q=70" alt="Flowers"/></div><div class="news-body"><div class="news-meta">Jan 2026 · Alert</div><div class="news-title">Naivasha Flower Workers Threaten Dues Withdrawal</div><div class="news-deck">Workers cite inadequate representation on wages and working conditions, demanding responsive leadership from KPAWU branches.</div><a href="#" class="news-more">Read More →</a></div></div>
+      <div class="news-card fade-up"><div class="news-img"><img src="https://images.unsplash.com/photo-1520637836862-4d197d17c0a4?w=600&q=70" alt="Tea Machines"/></div><div class="news-body"><div class="news-meta">2024 · Mechanisation</div><div class="news-title">65% Machine Cap Won — Next Target: 50/50</div><div class="news-deck">Following Kericho protests, KPAWU won agreements capping mechanical harvesting at 65%. Lipton and Browns Tea confirmed compliance. We push further next round.</div><a href="#" class="news-more">Read More →</a></div></div>
+      <div class="news-card fade-up"><div class="news-img"><img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=600&q=70" alt="Oserian"/></div><div class="news-body"><div class="news-meta">Sep 2025 · Alert</div><div class="news-title">KPAWU Raises Alarm Over Oserian Mass Layoffs</div><div class="news-deck">800 permanent Oserian workers laid off and remaining staff placed on contracts with 50% pay cuts. KPAWU calls it "systematic dismantling" of labour protections.</div><a href="#" class="news-more">Read More →</a></div></div>
+      <div class="news-card fade-up"><div class="news-img"><img src="https://images.unsplash.com/photo-1591291621164-2c6367723315?w=600&q=70" alt="ILO"/></div><div class="news-body"><div class="news-meta">2024 · Global</div><div class="news-title">Atwoli's Fifth ILO Governing Body Term — Record Tenure</div><div class="news-deck">Re-elected for a fifth consecutive term in Geneva — the longest-serving ILO Governing Body member in history, giving KPAWU a seat at the global policy table.</div><a href="#" class="news-more">Read More →</a></div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ══════════ CONTACT ══════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero"><div class="page-hero-inner">
+    <div class="page-hero-tag">Get in Touch</div>
+    <h1 class="page-hero-title">We are in the<br><em>field with you.</em></h1>
+    <p class="page-hero-sub">Whether you're a tea picker in Kericho or a flower farm worker in Naivasha — reach our team and we will respond within one business day.</p>
+  </div></div>
+  <section><div class="container">
+    <div class="contact-layout">
+      <div>
+        <div class="sec-tag">Headquarters</div>
+        <h2 class="sec-title" style="margin-bottom:28px">Find us.</h2>
+        <div class="contact-block"><div class="contact-label">Physical Office</div><p>KPAWU House, Nakuru<br>Nakuru County, Kenya<br><small style="color:var(--text-light)">COTU-K Affiliated · Est. 1963</small></p></div>
+        <div class="contact-block"><div class="contact-label">Leadership</div><p>Francis Atwoli — General Secretary<br>Thomas Kipkemboi — Deputy General Secretary</p></div>
+        <div class="contact-block"><div class="contact-label">Affiliations</div><p><a href="https://cotu-kenya.org" target="_blank">COTU-K National Federation</a><br><a href="https://www.ilo.org" target="_blank">ILO Governing Body · Geneva</a></p></div>
+        <div class="contact-block"><div class="contact-label">Office Hours</div><p>Mon–Fri: 8:00 AM – 5:00 PM<br>Saturday: 9:00 AM – 1:00 PM</p></div>
+        <div class="contact-block"><div class="contact-label">Regional Presence</div><p>Nakuru · Kericho · Naivasha · Thika<br>Nairobi · Nandi · Bomet · Nyamira</p></div>
+      </div>
+      <div class="form-card">
+        <div class="form-ttl">Send a Message</div>
+        <div class="fg"><label>Enquiry Type</label><select id="c-type"><option>General Enquiry</option><option>Membership Application</option><option>Legal / Grievance Matter</option><option>CBA Request</option><option>Mechanisation Complaint</option><option>Employer / Negotiation</option><option>Media / Press</option></select></div>
+        <div class="f-row">
+          <div class="fg"><label>Your Name *</label><input type="text" id="c-name" placeholder="Full name"/></div>
+          <div class="fg"><label>Phone / Email *</label><input type="text" id="c-contact" placeholder="+254 7XX or email"/></div>
+        </div>
+        <div class="fg"><label>Message *</label><textarea id="c-message" placeholder="Describe your situation — farm name, county, employer, and what has happened…"></textarea></div>
+        <button class="form-btn" id="contactBtn" onclick="submitContact()">
+          <span id="contactBtnText">Send Message</span>
+          <div class="spinner" id="contactSpinner"></div>
+        </button>
+        <div class="form-feedback" id="contactFeedback"></div>
+        <p style="font-size:12px;color:var(--text-light);margin-top:12px">All legal and grievance matters handled in confidence. A representative will respond within 1 business day.</p>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-13.5 3.5"/></svg></div><div class="logo-words"><strong>KPAWU</strong><span>Est. 1963</span></div></div>
+      <p>Kenya's primary agricultural trade union — protecting 200,000 tea, coffee, flower, sisal and plantation workers. Rooted in the soil. Rising for the worker.</p>
+      <div class="footer-badges"><span class="footer-badge">COTU-K Affiliate</span><span class="footer-badge">ILO Governing Body</span><span class="footer-badge">Est. 1963</span></div>
+    </div>
+    <div class="footer-col"><h5>Navigate</h5><ul>
+      <li><a href="#" onclick="showPage('about');return false;">About Us</a></li>
+      <li><a href="#" onclick="showPage('leadership');return false;">Leadership</a></li>
+      <li><a href="#" onclick="showPage('sectors');return false;">Sectors</a></li>
+      <li><a href="#" onclick="showPage('cba');return false;">CBA Library</a></li>
+      <li><a href="#" onclick="showPage('news');return false;">News</a></li>
+    </ul></div>
+    <div class="footer-col"><h5>For Workers</h5><ul>
+      <li><a href="#" onclick="showPage('membership');return false;">Join KPAWU</a></li>
+      <li><a href="#" onclick="showPage('contact');return false;">File a Grievance</a></li>
+      <li><a href="#" onclick="showPage('cba');return false;">Your CBA Rights</a></li>
+      <li><a href="#" onclick="showPage('contact');return false;">Legal Help</a></li>
+      <li><a href="#" onclick="showPage('contact');return false;">Mechanisation Complaint</a></li>
+    </ul></div>
+    <div class="footer-col"><h5>Reach Us</h5><ul>
+      <li><a href="#" onclick="showPage('contact');return false;">KPAWU House, Nakuru</a></li>
+      <li><a href="https://cotu-kenya.org" target="_blank">COTU-K Portal</a></li>
+      <li><a href="https://www.ilo.org" target="_blank">ILO Geneva</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KPAWU · All Rights Reserved · Nakuru, Kenya · Established 1963</span>
+    <span>Rooted in the Soil. Rising for the Worker.</span>
+  </div>
+</footer>
+
+<script>
+const FORMSPREE='https://formspree.io/f/xrejwbrp';
+const SHEETS_URL='https://script.google.com/macros/s/AKfycbza-38EwRcRhHUPW3f3Gs9Xm0TCOs2PPBYEXT0l27iob_-yK5HNPT6KASnFDxd5OPt6iA/exec';
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const el=document.getElementById('page-'+id);if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});initFade();}}
+function toggleMenu(){document.getElementById('mobNav').classList.toggle('open');}
+function initFade(){setTimeout(()=>{const obs=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);obs.unobserve(e.target);}});},{threshold:.1});document.querySelectorAll('.fade-up:not(.visible)').forEach(el=>obs.observe(el));},100);}
+initFade();
+async function submitMembership(){const name=document.getElementById('m-name').value.trim(),idNum=document.getElementById('m-id').value.trim(),phone=document.getElementById('m-phone').value.trim(),employer=document.getElementById('m-employer').value.trim(),sector=document.getElementById('m-sector').value,county=document.getElementById('m-county').value;if(!name||!idNum||!phone||!employer||!sector||!county){showFeedback('memberFeedback','error','Please fill in all required fields.');return;}setLoading('memberBtn','memberBtnText','memberSpinner',true);try{await fetch(FORMSPREE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:`New KPAWU Membership — ${name}`,'Full Name':name,'ID Number':idNum,Phone:phone,Employer:employer,Sector:sector,County:county})});await fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName:name,idNumber:idNum,phone,employer,sector,county})});setLoading('memberBtn','memberBtnText','memberSpinner',false,'Application Submitted ✓');document.getElementById('memberBtn').style.background='#1A6B1A';document.getElementById('memberBtn').disabled=true;showFeedback('memberFeedback','success','✓ Application received! A KPAWU representative will contact you within 48 hours to confirm membership and share M-Pesa payment details.');}catch(e){setLoading('memberBtn','memberBtnText','memberSpinner',false);showFeedback('memberFeedback','error','Something went wrong. Please visit our Nakuru office directly.');}}
+async function submitContact(){const type=document.getElementById('c-type').value,name=document.getElementById('c-name').value.trim(),contact=document.getElementById('c-contact').value.trim(),message=document.getElementById('c-message').value.trim();if(!name||!contact||!message){showFeedback('contactFeedback','error','Please fill in all required fields.');return;}setLoading('contactBtn','contactBtnText','contactSpinner',true);try{await fetch(FORMSPREE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:`KPAWU Enquiry — ${type} — ${name}`,'Enquiry Type':type,Name:name,Contact:contact,Message:message})});setLoading('contactBtn','contactBtnText','contactSpinner',false,'Message Sent ✓');document.getElementById('contactBtn').style.background='#1A6B1A';document.getElementById('contactBtn').disabled=true;showFeedback('contactFeedback','success','✓ Message received! A representative will respond within 1 business day.');}catch(e){setLoading('contactBtn','contactBtnText','contactSpinner',false);showFeedback('contactFeedback','error','Could not send. Please visit our Nakuru office directly.');}}
+function setLoading(btn,txt,spn,on,label){document.getElementById(btn).disabled=on;document.getElementById(txt).style.display=on?'none':'inline';document.getElementById(spn).style.display=on?'block':'none';if(label)document.getElementById(txt).textContent=label;}
+function showFeedback(id,type,msg){const el=document.getElementById(id);el.className='form-feedback '+type;el.textContent=msg;}
+</script>
+</body>
+</html>
